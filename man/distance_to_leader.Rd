@@ -2,7 +2,7 @@
 % Please edit documentation in R/distance_to_leader.R
 \name{distance_to_leader}
 \alias{distance_to_leader}
-\title{Distance to group leader}
+\title{Distance to leader in position along group direction}
 \usage{
 distance_to_leader(
   DT = NULL,
@@ -42,9 +42,10 @@ See details for appending outputs using modify-by-reference in the
 \href{https://docs.ropensci.org/spatsoc/articles/faq.html}{FAQ}.
 }
 \description{
-\code{distance_to_leader} calculates the distance to the leader of each
-spatiotemporal group. The function expects a \code{data.table} with relocation
-data appended with a \code{rank_position_group_direction} column indicating the
+\code{distance_to_leader} calculates the distance to the leader in position along
+group direction of each spatiotemporal group. The function expects a
+\code{data.table} with relocation data appended with a
+\code{rank_position_group_direction} column indicating the
 ranked position along the group direction generated with
 \code{leader_direction_group(return_rank = TRUE)}. Relocation data should be in
 two columns representing the X and Y coordinates, or in a geometry column
@@ -89,9 +90,9 @@ The underlying distance function used depends on the crs of the coordinates
 or geometry provided.
 \itemize{
 \item If the crs is longlat degrees (as determined by
-\code{\link[sf:st_is_longlat]{sf::st_is_longlat()}}), the distance function is \code{\link[sf:geos_measures]{sf::st_distance()}} which
-passes to \code{\link[s2:s2_is_collection]{s2::s2_distance()}} if \code{\link[sf:s2]{sf::sf_use_s2()}} is TRUE and
-\code{\link[lwgeom:geod]{lwgeom::st_geod_distance()}} if \code{\link[sf:s2]{sf::sf_use_s2()}} is FALSE. The distance
+\code{\link[sf:st_is_longlat]{sf::st_is_longlat()}}), the distance function is \code{\link[sf:st_distance]{sf::st_distance()}} which
+passes to \code{\link[s2:s2_distance]{s2::s2_distance()}} if \code{\link[sf:sf_use_s2]{sf::sf_use_s2()}} is TRUE and
+\code{\link[lwgeom:st_geod_distance]{lwgeom::st_geod_distance()}} if \code{\link[sf:sf_use_s2]{sf::sf_use_s2()}} is FALSE. The distance
 returned has units set according to the crs.
 \item If the crs is not longlat degrees (eg. NULL, NA_crs_, or projected), the
 distance function used is \code{\link[stats:dist]{stats::dist()}}, maintaining expected behaviour
@@ -172,12 +173,12 @@ See examples of using distance to leader and position within group:
 }
 \seealso{
 \link{direction_to_leader}, \link{leader_direction_group}, \link{group_pts},
-\code{\link[sf:geos_measures]{sf::st_distance()}}
+\code{\link[sf:st_distance]{sf::st_distance()}}
 
-Other Distance functions: 
-\code{\link{distance_to_centroid}()},
-\code{\link{edge_dist}()},
-\code{\link{edge_nn}()},
-\code{\link{edge_zones}()}
+Other Distance functions:
+\code{\link[=distance_to_centroid]{distance_to_centroid()}},
+\code{\link[=edge_dist]{edge_dist()}},
+\code{\link[=edge_nn]{edge_nn()}},
+\code{\link[=edge_zones]{edge_zones()}}
 }
 \concept{Distance functions}

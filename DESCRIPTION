@@ -1,7 +1,7 @@
 Package: spatsoc
 Title: Group Animal Relocation Data by Spatial and Temporal
         Relationship and Measure Intragroup Social Dynamics
-Version: 0.2.13
+Version: 0.2.14
 Authors@R: c(
     person("Alec L.", "Robitaille", , "robit.alec@gmail.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-4706-1762")),
@@ -28,15 +28,15 @@ Suggests: asnipe, knitr, markdown, move2, rmarkdown, s2, sftrack,
         testthat (>= 2.1.0)
 VignetteBuilder: knitr
 Encoding: UTF-8
-RoxygenNote: 7.3.3
 SystemRequirements: GDAL (>= 2.0.1), GEOS (>= 3.4.0), PROJ (>= 4.8.0),
         sqlite3
+Config/roxygen2/version: 8.0.0
 NeedsCompilation: no
-Packaged: 2026-04-27 12:47:46 UTC; alecr
+Packaged: 2026-12-08 19:09:15 UTC; alecr
 Author: Alec L. Robitaille [aut, cre] (ORCID:
     <https://orcid.org/0000-0002-4706-1762>),
   Quinn Webber [aut] (ORCID: <https://orcid.org/0000-0002-0434-9360>),
   Eric Vander Wal [aut] (ORCID: <https://orcid.org/0000-0002-8534-4317>)
 Maintainer: Alec L. Robitaille <robit.alec@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-04-27 13:20:03 UTC
+Date/Publication: 2026-12-08 20:00:02 UTC
